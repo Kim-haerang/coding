@@ -1,19 +1,17 @@
 #include <iostream>
+#include <algorithm>
+using namespace std;
 
-int main(){
-    int a,b,c;
-    std::cin>>a>>b>>c;
-    if (a==b&&b==c) {
-        std::cout<<10000+1000*a<<'\n';
-    }
-    else if (a==c || a==b || b==c) {
-        if(a==b)std::cout<<1000+100*a<<'\n';
-        else if(a==c) std::cout<<1000+100*a<<'\n';
-        else std::cout<<1000+100*c<<'\n';
-    }
-    else {
-        if (a >= b && a>=c) std::cout<<100*a<<'\n';
-        else if (b>=a && b>=c) std::cout<<100*b<<'\n';
-        else std::cout<<100*c<<'\n';
-    }
+int main() {
+	cin.tie(NULL);
+	ios::sync_with_stdio(false);
+
+	int a, b, c;
+
+	cin >> a >> b >> c;
+	if (a == b && b == c) cout << 10000 + (a) * 1000;
+	else if (a == b || a == c) cout << 1000 + (a) * 100;
+	else if (c == b) cout << 1000 + (b) * 100;
+	else cout << max({a, b, c}) * 100;
+	return 0;
 }
